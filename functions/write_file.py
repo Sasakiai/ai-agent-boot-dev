@@ -4,7 +4,7 @@ from google.genai import types
 
 schema_write_file = types.FunctionDeclaration(
     name="write_file",
-    description="Writes (overwrites) to a file in the specified path, constrained to the working directory.",
+    description="Writes or overwrites to a file in the specified path, constrained to the working directory.",
     parameters=types.Schema(
         type=types.Type.OBJECT,
         properties={

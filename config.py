@@ -1,4 +1,5 @@
 MAX_CHARS = 10000
+WORKING_DIR = "./calculator"
 
 AI_MODEL = "gemini-2.0-flash-001"
 AI_SYSTEM_PROMPT = """

@@ -34,12 +34,13 @@ def build_dir_info(dir_path: str) -> str:
 
 
 def get_files_info(working_directory: str, directory: str = "."):
-    full_path = os.path.abspath(os.path.join(working_directory, directory))
+    wd_abs: str = os.path.abspath(working_directory)
+    fp_abs: str = os.path.abspath(os.path.join(working_directory, directory))
 
-    if working_directory not in full_path:
+    if not fp_abs.startswith(wd_abs):
         return f'Error: Cannot list "{directory}" as it is outside the permitted working directory'
 
-    if not os.path.isdir(full_path):
+    if not os.path.isdir(fp_abs):
         return f'Error: "{directory}" is not a directory'
 
-    return build_dir_info(full_path)
+    return build_dir_info(fp_abs)

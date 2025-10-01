@@ -55,7 +55,7 @@ def test_run_python_file():
 
 
 if __name__ == "__main__":
-    # test_files_info()
+    test_files_info()
     # test_file_content()
     # test_write_file()
-    test_run_python_file()
+    # test_run_python_file()

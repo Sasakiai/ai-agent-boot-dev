@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 
-from call_function import available_functions
+from call_function import available_functions, call_function
 from config import AI_MODEL, AI_SYSTEM_PROMPT
 
 
@@ -46,12 +46,25 @@ def generate_content(client, messages, available_functions, verbose):
         print(f"Prompt tokens: {r.usage_metadata.prompt_token_count}")
         print(f"Response tokens: {r.usage_metadata.candidates_token_count}")
 
-    if r.function_calls:
-        for fn in r.function_calls:
-            print(f"Calling function: {fn.name}({fn.args})")
+    if not r.function_calls:
+        print("Response:")
+        print(r.text)
+        return
 
-    print("Response:")
-    print(r.text)
+    fn_responses = []
+    for fn in r.function_calls:
+        fn_result = call_function(fn, verbose)
+
+        if not fn_result.parts or not fn_result.parts[0].function_response:
+            raise Exception("empty function call result")
+
+        if verbose:
+            print(f"-> {fn_result.parts[0].function_response.response}")
+
+        fn_responses.append(fn_result.parts[0].function_response.response)
+
+    if not fn_responses:
+        raise Expection("no function responses generated")
 
 
 if __name__ == "__main__":

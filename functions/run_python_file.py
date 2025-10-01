@@ -27,7 +27,7 @@ schema_run_python_file = types.FunctionDeclaration(
 )
 
 
-def run_python_file(working_directory: str, file_path: str, args=[]):
+def run_python_file(working_directory: str, file_path: str, args: list[str] = []):
     wd_abs = os.path.abspath(working_directory)
     fp_abs = os.path.abspath(os.path.join(working_directory, file_path))
 
