@@ -30,9 +30,3 @@ def read_file(file_path: str):
         return file_content
     except Exception as e:
         return f"Error when reading file content: {e}"
-
-
-if __name__ == "__main__":
-    print(get_file_content("calculator", "main.py"))
-    print(get_file_content("calculator", "/bin/cat"))
-    print(get_file_content("calculator", "pkg/does_not_exist.py"))
