@@ -2,16 +2,19 @@ import os
 
 
 def build_dir_info(dir_path: str) -> str:
-    dir_info = ""
+    try:
+        dir_info: list[str] = []
 
-    for entity in os.listdir(dir_path):
-        entity_path = os.path.join(dir_path, entity)
-        file_size = os.path.getsize(entity_path)
-        is_dir = os.path.isdir(entity_path)
+        for entity in os.listdir(dir_path):
+            entity_path = os.path.join(dir_path, entity)
+            file_size = os.path.getsize(entity_path)
+            is_dir = os.path.isdir(entity_path)
 
-        dir_info += f"- {entity}: file_size={file_size} bytes, is_dir={is_dir}\n"
+            dir_info.append(f"- {entity}: file_size={file_size} bytes, is_dir={is_dir}")
 
-    return dir_info.rstrip("\n")
+        return "\n".join(dir_info)
+    except Exception as e:
+        return f"Error listing files: {e}"
 
 
 def get_files_info(working_directory: str, directory: str = "."):
