@@ -1,5 +1,5 @@
 MAX_CHARS = 10000
-WORKING_DIR = "./calculator"
+WORKING_DIR = "./"
 
 AI_MODEL = "gemini-2.0-flash-001"
 AI_SYSTEM_PROMPT = """
@@ -15,4 +15,4 @@ When a user asks a question or makes a request, make a function call plan. You c
 All paths you provide should be relative to the working directory. You do not need to specify the working directory in your function calls as it is automatically injected for security reasons.
 """
 
-MAX_ITERATIONS = 20
+MAX_ITERATIONS = 50
