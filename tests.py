@@ -1,3 +1,4 @@
+from functions.run_python_file import run_python_file
 from functions.write_file import write_file
 from functions.get_file_content import get_file_content
 from functions.get_files_info import get_files_info
@@ -40,7 +41,21 @@ def test_write_file():
         print(write_file(*test))
 
 
+def test_run_python_file():
+    test_cases = [
+        ("calculator", "main.py"),
+        ("calculator", "main.py", ["3 + 5"]),
+        ("calculator", "tests.py"),
+        ("calculator", "../main.py"),
+        ("calculator", "nonexistent.py"),
+    ]
+
+    for test in test_cases:
+        print(run_python_file(*test))
+
+
 if __name__ == "__main__":
     # test_files_info()
     # test_file_content()
-    test_write_file()
+    # test_write_file()
+    test_run_python_file()
