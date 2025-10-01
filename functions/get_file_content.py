@@ -1,6 +1,22 @@
 import os
 
+from google.genai import types
+
 from config import MAX_CHARS
+
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description=f"Reads a file in the specified path with a limit up to {MAX_CHARS} characters, constrained to the working directory.",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="The path to read a file from, relative to the working directory.",
+            ),
+        },
+    ),
+)
 
 
 def get_file_content(working_directory: str, file_path: str):
