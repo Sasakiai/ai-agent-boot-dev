@@ -4,9 +4,8 @@ from config import MAX_CHARS
 
 
 def get_file_content(working_directory: str, file_path: str):
-    full_path: str = os.path.join(working_directory, file_path)
     wd_abs: str = os.path.abspath(working_directory)
-    fp_abs: str = os.path.abspath(full_path)
+    fp_abs: str = os.path.abspath(os.path.join(working_directory, file_path))
 
     if not fp_abs.startswith(wd_abs):
         return f'Error: Cannot read "{file_path}" as it is outside the permitted working directory'

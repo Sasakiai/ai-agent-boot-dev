@@ -2,9 +2,8 @@ import os
 
 
 def write_file(working_directory: str, file_path: str, content: str):
-    fp = os.path.join(working_directory, file_path)
     wd_abs = os.path.abspath(working_directory)
-    fp_abs = os.path.abspath(fp)
+    fp_abs = os.path.abspath(os.path.join(working_directory, file_path))
 
     if not fp_abs.startswith(wd_abs):
         return f'Error: Cannot write to "{file_path}" as it is outside the permitted working directory'
